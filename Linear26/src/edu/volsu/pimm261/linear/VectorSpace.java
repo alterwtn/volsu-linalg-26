@@ -120,16 +120,16 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 		this.dimension = arr.size();
 }
 
+	//TASK Иович Александр 
 	//TASK Иович Александр
 	public VectorSpace(String str, Function<String,T> parser ) {
-		String[] parts = str.split(";");
-		this.dimension = parts.length;
-	
-		components = new ArrayList<T>(this.dimension);
-		for (int i = 0; i < this.dimension; i++) {
-			this.components.add(parser.apply(parts[i]));
-		}
-	}
+    String[] parts = str.split(";");
+    this.dimension = parts.length;
+
+    components = new ArrayList<T>(this.dimension);
+    IntStream.range(0, this.dimension)
+            .forEach(i -> this.components.add(parser.apply(parts[i])));
+}
 	
 	//TASK Андрей Кравченко
 	public String toString() {
